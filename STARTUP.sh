@@ -1,0 +1,162 @@
+#!/bin/bash
+
+# Receipt RAG System - Complete Startup Script
+# Run this guide step-by-step to get the system running
+
+echo "🧾 Receipt RAG System - Startup Guide"
+echo "======================================"
+echo ""
+
+# COLOR CODES
+GREEN='\033[0;32m'
+BLUE='\033[0;34m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+echo -e "${BLUE}Step 1: Start Backend Server${NC}"
+echo "==============================="
+echo ""
+echo "Open Terminal 1 and run:"
+echo ""
+echo -e "${GREEN}cd /Users/kanishk_pandey/Desktop/rag_cv/receipt-rag-system${NC}"
+echo ""
+echo -e "${GREEN}PYTHONPATH=/Users/kanishk_pandey/Desktop/rag_cv/receipt-rag-system/backend \\${NC}"
+echo -e "${GREEN}  python3 backend/app/main.py${NC}"
+echo ""
+echo -e "${YELLOW}Wait for: 'Application startup complete'${NC}"
+echo ""
+
+sleep 3
+
+echo ""
+echo -e "${BLUE}Step 2: Start Frontend Dev Server${NC}"
+echo "=================================="
+echo ""
+echo "Open Terminal 2 and run:"
+echo ""
+echo -e "${GREEN}cd /Users/kanishk_pandey/Desktop/rag_cv/receipt-rag-system/frontend${NC}"
+echo ""
+echo -e "${GREEN}npm install${NC}  # Only needed first time"
+echo ""
+echo -e "${GREEN}npm run dev${NC}"
+echo ""
+echo -e "${YELLOW}Wait for: 'Local: http://localhost:5173'${NC}"
+echo ""
+
+sleep 3
+
+echo ""
+echo -e "${BLUE}Step 3: Open Frontend in Browser${NC}"
+echo "=================================="
+echo ""
+echo -e "${GREEN}http://localhost:5173${NC}"
+echo ""
+echo "You should see:"
+echo "  ✓ Receipt RAG header"
+echo "  ✓ Search input box"
+echo "  ✓ Dark theme UI"
+echo ""
+
+sleep 3
+
+echo ""
+echo -e "${BLUE}Step 4: Test the System${NC}"
+echo "========================"
+echo ""
+echo "Try these searches:"
+echo ""
+echo "  1️⃣  'What items cost more than 50000?'"
+echo "  2️⃣  'Find receipts with burger items'"
+echo "  3️⃣  'What are the most expensive receipts?'"
+echo ""
+echo "Expected:"
+echo "  ✓ Results appear in <1 second"
+echo "  ✓ Receipt IDs displayed"
+echo "  ✓ Similarity scores shown"
+echo "  ✓ No errors in console"
+echo ""
+
+echo ""
+echo -e "${BLUE}BACKEND API ENDPOINTS${NC}"
+echo "===================="
+echo ""
+echo "Query Endpoint:"
+echo -e "${GREEN}POST http://localhost:8000/api/v1/query/${NC}"
+echo ""
+echo "Payload:"
+echo '{'
+echo '  "query": "What items cost more than 50000?",'
+echo '  "top_k": 3,'
+echo '  "retrieve_only": false'
+echo '}'
+echo ""
+echo "Retrieve Only (Fast):"
+echo -e "${YELLOW}Change retrieve_only to true for 0.1s response${NC}"
+echo ""
+
+echo ""
+echo -e "${BLUE}API DOCUMENTATION${NC}"
+echo "=================="
+echo ""
+echo "Swagger UI:"
+echo -e "${GREEN}http://localhost:8000/docs${NC}"
+echo ""
+echo "Open this URL to:"
+echo "  ✓ See all endpoints"
+echo "  ✓ Try requests directly"
+echo "  ✓ View response schemas"
+echo ""
+
+echo ""
+echo -e "${BLUE}TROUBLESHOOTING${NC}"
+echo "==============="
+echo ""
+echo "❌ 'Cannot connect to server':"
+echo "   → Make sure backend is running (Step 1)"
+echo ""
+echo "❌ 'Port 8000 already in use':"
+echo "   → Kill existing process: lsof -ti :8000 | xargs kill -9"
+echo ""
+echo "❌ 'Port 5173 already in use':"
+echo "   → Kill existing process: lsof -ti :5173 | xargs kill -9"
+echo ""
+echo "❌ 'npm command not found':"
+echo "   → Install Node.js from nodejs.org"
+echo ""
+echo "❌ 'Slow responses (30s+)':"
+echo "   → Set retrieve_only=true for fast results"
+echo "   → Or wait 13-15s for full AI-generated answer"
+echo ""
+
+echo ""
+echo -e "${BLUE}SYSTEM INFORMATION${NC}"
+echo "==================="
+echo ""
+echo "Backend:"
+echo "  • Framework: FastAPI"
+echo "  • LLM: Ollama (llama3.1:8b)"
+echo "  • Embeddings: sentence-transformers"
+echo "  • Vector DB: FAISS"
+echo "  • Port: 8000"
+echo ""
+echo "Frontend:"
+echo "  • Framework: React 19"
+echo "  • Build Tool: Vite"
+echo "  • Styling: Tailwind CSS"
+echo "  • Port: 5173"
+echo ""
+echo "Data:"
+echo "  • Total Receipts: 1000"
+echo "  • Vector Dimension: 384"
+echo "  • Index Size: ~10MB"
+echo ""
+
+echo ""
+echo -e "${GREEN}✅ System is ready!${NC}"
+echo ""
+echo "Follow the steps above to get everything running."
+echo "Questions? Check the documentation files:"
+echo "  • COMPLETE_SYSTEM_GUIDE.md"
+echo "  • FRONTEND_FIXES.md"
+echo "  • FRONTEND_SETUP.md"
+echo ""
